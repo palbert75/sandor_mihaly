@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sandor-mihaly-masszazs.livelyverbena16.chatgpt.site/sitemap.xml
