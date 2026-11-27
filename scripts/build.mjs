@@ -15,6 +15,7 @@ if (phone && !/^tel:\+[1-9]\d{7,14}$/.test(phoneURI)) {
 const locality = config.locality.trim();
 const address = [config.postalCode, locality].filter(Boolean).join(" ");
 const fullAddress = [address, config.streetAddress].filter(Boolean).join(", ");
+const mapsUrl = config.mapsUrl?.trim();
 
 function escape(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -137,6 +138,7 @@ function contact() {
         <h3>${brand}</h3>
         <p>Svéd- és sportmasszőr</p>
         ${fullAddress ? `<p class="contact-address">${escape(fullAddress)}</p>` : ""}
+        ${mapsUrl ? `<a class="contact-map" href="${escape(mapsUrl)}">Megnyitás a Google Térképen</a>` : ""}
         ${phone ? `<a class="button button-accent" href="${escape(phoneURI)}">Hívás · ${escape(phone)}</a>` : `<p class="contact-pending">Az időpont-egyeztetéshez szükséges telefonszám hamarosan elérhető.</p>`}
       </div>
     </div>
@@ -230,6 +232,7 @@ const provider = {
   name: brand,
   ...(origin && {url: origin + "/"}),
   ...(phone && {telephone: phone}),
+  ...(hasStreetAddress && mapsUrl && {hasMap: mapsUrl}),
   ...(fullAddress && {address: {
     "@type": "PostalAddress",
     ...(locality && {addressLocality: locality}),

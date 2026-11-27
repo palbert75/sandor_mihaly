@@ -5,4 +5,5 @@ export default {
   locality: "Tatabánya",
   streetAddress: "Árpád út 74",
   postalCode: "2800",
+  mapsUrl: "https://maps.app.goo.gl/vZVwoSHdsTvMmvAi8",
 };

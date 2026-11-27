@@ -132,6 +132,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #7c973a; outline-off
 .contact-details p { color: #e1e7db; }
 .contact-details .contact-pending { font-size: .875rem; margin-top: .4rem; }
 .contact-address { font-size: .95rem; }
+.contact-map { color: var(--accent); font-size: .9rem; text-underline-offset: .22em; }
+.contact-map:hover { color: var(--white); }
 .contact-details .button { margin-top: .6rem; }
 .site-footer { padding-block: 1.15rem; color: var(--paper); background: var(--deep); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.25rem; }
