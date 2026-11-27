@@ -3,6 +3,6 @@ export default {
   origin: "https://sandormihaly.netlify.app",
   telephone: "+36 20 232 3932",
   locality: "Tatabánya",
-  streetAddress: "",
-  postalCode: "",
+  streetAddress: "Árpád út 74",
+  postalCode: "2800",
 };
