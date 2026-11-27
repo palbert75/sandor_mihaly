@@ -194,7 +194,7 @@ const homeBody = `
         <p>Svéd- és sportmasszőr vagyok. A masszázst ahhoz igazítom, hogyan mozog, milyen terhelés éri a mindennapokban, és milyen erősség esik jól Önnek.</p>
         <h3>Képesítéseim</h3>
         <ul class="qualifications">
-          <li>Sportmasszőr</li><li>Svédmasszőr</li>
+          <li>Gyógymasszőr</li><li>Sportmasszőr</li><li>Svédmasszőr</li>
           <li>Lágy csontkovácsolás</li><li>Ízületi kimozgatás</li>
         </ul>
       </div>
