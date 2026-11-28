@@ -86,6 +86,11 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #7c973a; outline-off
 .service-kind { font-size: .75rem; letter-spacing: .09em; color: var(--moss); }
 .service-copy h3, .compact-card h3 { margin-top: .24rem; font: 400 clamp(1.45rem, 2.6vw, 2rem)/1.1 var(--serif); letter-spacing: -.036em; }
 .service-copy p { color: var(--muted); grid-column: 1 / -1; font-size: .9375rem; }
+.service-card-featured { display: grid; grid-column: 1 / -1; grid-template-columns: 1.15fr 1fr; }
+.service-card-featured .service-photo { aspect-ratio: 2.2; }
+.service-card-featured .service-copy { align-content: center; padding: clamp(1.25rem, 4vw, 3.5rem); }
+.service-card-featured h3 { font-size: clamp(1.75rem, 3.7vw, 3.2rem); }
+.service-card-featured p { max-width: 25rem; font-size: 1rem; }
 .card-plus { position: relative; flex: 0 0 auto; width: 2rem; height: 2rem; border: 1px solid #b7c3ad; border-radius: 50%; color: var(--moss); transition: color .18s ease, background-color .18s ease; }
 .card-plus::before, .card-plus::after { position: absolute; top: 50%; left: 50%; width: .62rem; height: 1px; content: ""; background: currentColor; transform: translate(-50%, -50%); }
 .card-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
@@ -210,6 +215,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #7c973a; outline-off
   .principles li { justify-content: start; padding: .35rem 0; font-size: .875rem; gap: .6rem; }
   .principles li + li { border-left: 0; }
   .services-grid { grid-template-columns: 1fr; }
+  .service-card-featured { display: flex; }
+  .service-card-featured .service-photo { aspect-ratio: 1.85; }
   .service-copy { padding-inline: 1rem; gap: .4rem .75rem; }
   .service-photo { aspect-ratio: 1.85; }
   .compact-card { grid-template-columns: 3.75rem 1fr auto; gap: .65rem; }

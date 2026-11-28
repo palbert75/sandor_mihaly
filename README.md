@@ -1,6 +1,6 @@
 # Sándor Mihály | Masszázs
 
-Magyar nyelvű kampányoldal, tíz önálló technikaoldallal. A kész, statikusan hosztolható webhely a `dist/` könyvtárban található. A lapok szövege, képei és navigációja JavaScript nélkül elérhetők.
+Magyar nyelvű kampányoldal, tizenegy önálló technikaoldallal. A kész, statikusan hosztolható webhely a `dist/` könyvtárban található. A lapok szövege, képei és navigációja JavaScript nélkül elérhetők.
 
 ## Helyi előnézet
 
@@ -28,6 +28,7 @@ A technikák szövege és szakmai forrásai a [scripts/services.mjs](scripts/ser
 A [dist/media](dist/media) mappában vannak a webre tömörített WebP-illusztrációk és az 1200 × 630 képpontos megosztási JPEG-ek. A képek a beépített ImageGen eszközzel készültek, meleg irányfénnyel, olívazöld és grafitszürke tónusokkal, felirat és márkajelzés nélkül.
 
 - `hero` — közeli, oldalról fényképezett vállmasszázs, a fekvő vendéggel, sötét törölközővel és az arcon kívülre komponált masszőrrel.
+- `gyogymasszazs` — fekvő vendég váll- és felkarmasszázsa oldalnézetből, visszafogott stúdiófényben, sötét olívazöld takarással. A kép az ImageGen beépített eszközével készült.
 - `svedmasszazs`, `sportmasszazs`, `izuleti-kimozgatas`, `kopolyozes` — négy önálló fotórészlet kézi vállmasszázsról, lábszármasszázsról, megtámasztott alkarról és száraz köpölyökről.
 - `gepi-masszazsagy`, `tens`, `ems`, `nls-technologia` — négy önálló fotórészlet egy általános gépi ágyról, elektródás vezérlőről, combra helyezett elektródákról és egy elmosódott eszközös munkafelületről.
 - `studio` — üres, meleg fényű szoba, sötét masszázságy és letisztult berendezés.

@@ -15,6 +15,7 @@ if (phone && !/^tel:\+[1-9]\d{7,14}$/.test(phoneURI)) {
 const locality = config.locality.trim();
 const address = [config.postalCode, locality].filter(Boolean).join(" ");
 const fullAddress = [address, config.streetAddress].filter(Boolean).join(", ");
+const displayAddress = config.streetAddress && !fullAddress.endsWith(".") ? fullAddress + "." : fullAddress;
 const mapsUrl = config.mapsUrl?.trim();
 
 function escape(value) {
@@ -28,7 +29,7 @@ function servicePath(slug) {
 }
 
 function photo(image, alt, className = "", eager = false) {
-  const sizes = { hero: [1536, 1024], studio: [1100, 733], "lagy-csontkovacsolas": [752, 450], "sport-d-scanner": [752, 450] };
+  const sizes = { hero: [1536, 1024], studio: [1100, 733], gyogymasszazs: [1080, 720], "lagy-csontkovacsolas": [752, 450], "sport-d-scanner": [752, 450] };
   const [width, height] = sizes[image] ?? [752, 496];
   return `<img class="${className}" src="/media/${image}.webp" width="${width}" height="${height}" alt="${escape(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
@@ -106,8 +107,8 @@ function page({ title, description, path, image, imageAlt, structured, body, hom
 `;
 }
 
-function card(service) {
-  return `<a class="service-card" href="${servicePath(service.slug)}">
+function card(service, featured = false) {
+  return `<a class="service-card${featured ? " service-card-featured" : ""}" href="${servicePath(service.slug)}">
     <div class="service-photo">${photo(service.image, service.alt)}</div>
     <div class="service-copy">
       <div><span class="eyebrow service-kind">${service.category}</span><h3>${service.name}</h3></div>
@@ -137,7 +138,7 @@ function contact() {
         <span class="monogram" aria-hidden="true">SM</span>
         <h3>${brand}</h3>
         <p>Svéd- és sportmasszőr</p>
-        ${fullAddress ? `<p class="contact-address">${escape(fullAddress)}</p>` : ""}
+        ${displayAddress ? `<p class="contact-address">${escape(displayAddress)}</p>` : ""}
         ${mapsUrl ? `<a class="contact-map" href="${escape(mapsUrl)}">Megnyitás a Google Térképen</a>` : ""}
         ${phone ? `<a class="button button-accent" href="${escape(phoneURI)}">Hívás · ${escape(phone)}</a>` : `<p class="contact-pending">Az időpont-egyeztetéshez szükséges telefonszám hamarosan elérhető.</p>`}
       </div>
@@ -146,23 +147,23 @@ function contact() {
 }
 
 const heroAlt = "Kézzel végzett vállmasszázs egy csendes, meleg fényű stúdióban";
-const homeTitle = "Svédmasszázs és sportmasszázs" + (locality ? " · " + locality : "") + " | " + brand;
-const homeDescription = "Személyre szabott svédmasszázs és sportmasszázs Sándor Mihálynál" +
-  (locality ? " · " + locality : "") + ". Minden alkalom állapotfelméréssel indul. Ismerje meg a technikákat.";
+const homeTitle = "Gyógymasszázs, svéd- és sportmasszázs" + (locality ? " · " + locality : "") + " | " + brand;
+const homeDescription = "Gyógymasszázs, svédmasszázs és sportmasszázs Sándor Mihálynál" +
+  (locality ? " · " + locality : "") + ". A személyre szabott alkalom állapotfelméréssel indul.";
 
 const homeBody = `
   <section class="hero">
     <div class="hero-image">${photo("hero", heroAlt, "", true)}</div>
     <div class="wrap hero-inner">
       <div class="hero-content">
-        <p class="eyebrow hero-eyebrow">Svédmasszázs és sportmasszázs</p>
+        <p class="eyebrow hero-eyebrow">Gyógymasszázs, svéd- és sportmasszázs</p>
         <h1>Masszázs, az Ön<br>testére <em>szabva.</em></h1>
         <p class="hero-intro">Minden alkalom felméréssel kezdődik. A masszázs fogásait, ritmusát és erősségét az Ön igényeihez igazítom.</p>
         <div class="hero-actions">
           <a class="button button-accent" href="${phoneURI || "#kapcsolat"}">Időpont-egyeztetés</a>
           <a class="quiet-link" href="#technikak">Technikák megismerése</a>
         </div>
-        ${locality ? `<p class="hero-location">${escape(locality)}${config.streetAddress ? " · " + escape(config.streetAddress) : ""}</p>` : ""}
+        ${displayAddress ? `<p class="hero-location">${escape(displayAddress)}</p>` : ""}
       </div>
     </div>
   </section>
@@ -180,10 +181,10 @@ const homeBody = `
       <div><p class="eyebrow">Technikák</p><h2>Masszázs és <em>átmozgatás</em></h2></div>
       <p>Ismerje meg a fogásokat és az eszközöket, amelyek a személyre szabott alkalom részét képezhetik.</p>
     </div>
-    <div class="services-grid">${services.slice(0, 6).map(card).join("\n")}</div>
+    <div class="services-grid">${services.slice(0, 7).map((service, index) => card(service, index === 0)).join("\n")}</div>
     <div class="equipment">
       <h3 class="equipment-title">További eszközös technikák</h3>
-      <div class="compact-grid">${services.slice(6).map(compactCard).join("\n")}</div>
+      <div class="compact-grid">${services.slice(7).map(compactCard).join("\n")}</div>
     </div>
   </section>
 
@@ -193,7 +194,7 @@ const homeBody = `
       <div class="about-content">
         <p class="eyebrow">Bemutatkozás</p>
         <h2>Sándor <em>Mihály</em></h2>
-        <p>Svéd- és sportmasszőr vagyok. A masszázst ahhoz igazítom, hogyan mozog, milyen terhelés éri a mindennapokban, és milyen erősség esik jól Önnek.</p>
+        <p>Gyógymasszőr, svéd- és sportmasszőr vagyok. A masszázst ahhoz igazítom, hogyan mozog, milyen terhelés éri a mindennapokban, és milyen erősség esik jól Önnek.</p>
         <h3>Képesítéseim</h3>
         <ul class="qualifications">
           <li>Gyógymasszőr</li><li>Sportmasszőr</li><li>Svédmasszőr</li>

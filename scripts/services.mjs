@@ -3,6 +3,24 @@ const jointMobility = ["APTA – Ízületi mobilizációs irányelv", "https://d
 
 export const services = [
   {
+    slug: "gyogymasszazs",
+    name: "Gyógymasszázs",
+    searchName: "Gyógymasszázs Tatabányán",
+    searchDescription: "Gyógymasszázs Sándor Mihály gyógymasszőrnél Tatabányán. Célzott kézi fogások és személyre szabott kezelés előzetes állapotfelméréssel.",
+    relatedSlugs: ["svedmasszazs", "izuleti-kimozgatas"],
+    category: "Kézi technika",
+    image: "gyogymasszazs",
+    alt: "A gyógymasszőr egy oldalt fekvő vendég vállán és felkarján dolgozik",
+    summary: "Célzott kézi masszázs gyógymasszőrtől, állapotfelméréssel és az Ön komfortjához igazított fogásokkal.",
+    intro: "A gyógymasszázs során célzott kézi fogásokkal dolgozom az izmokon és a környező lágyrészeken. Az alkalom elején átbeszéljük a panaszait, a terhelését és azt, mely területekre érdemes figyelmet fordítani.",
+    sections: [
+      ["Hogyan zajlik az első alkalom?", "Az állapotfelmérés után egyeztetjük, mely területeken dolgozom, és milyen nyomás kényelmes Önnek. A fogások erősségén és ritmusán masszázs közben is változtathatunk."],
+      ["Mit érdemes magával hoznia?", "Ha a panaszához kapcsolódik orvosi vagy gyógytornászi javaslat, hozza magával az első alkalomra. A korábbi sérüléseket, műtéteket és a masszázst érintő korlátozásokat is beszéljük át."],
+      ["Mikor egyeztessen előre?", "Friss sérülés, nemrég végzett műtét vagy véralvadásgátló kezelés esetén jelezze ezt időpont-egyeztetéskor. Új, erős vagy tisztázatlan eredetű fájdalom esetén először egészségügyi szakemberrel egyeztessen."],
+    ],
+    sources: [nccihMassage],
+  },
+  {
     slug: "svedmasszazs",
     name: "Svédmasszázs",
     searchName: "Svédmasszázs és hátmasszázs",

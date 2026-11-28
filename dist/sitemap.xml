@@ -6,6 +6,10 @@
     <image:image><image:loc>https://sandormihaly.netlify.app/media/studio.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://sandormihaly.netlify.app/technikak/gyogymasszazs/</loc>
+    <image:image><image:loc>https://sandormihaly.netlify.app/media/gyogymasszazs.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://sandormihaly.netlify.app/technikak/svedmasszazs/</loc>
     <image:image><image:loc>https://sandormihaly.netlify.app/media/svedmasszazs.webp</image:loc></image:image>
   </url>
