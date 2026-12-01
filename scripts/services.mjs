@@ -99,8 +99,8 @@ export const services = [
     searchDescription: "Tudja meg, mire számíthat a gépi masszázságyon, hogyan egyeztetjük a beállításokat, és mikor kerülhet gépi masszázs a kézi fogások mellé.",
     relatedSlugs: ["svedmasszazs", "ems"],
     category: "Eszközös technika",
-    image: "gepi-masszazsagy",
-    alt: "Sötét kárpitozású gépi masszázságy egy csendes stúdióban",
+    image: "jade-masszazsagy",
+    alt: "Jádeköves gépi masszázságy ívelt fa vázzal egy meleg fényű stúdióban",
     summary: "Fekvő helyzetben végzett gépi masszázs, egyeztetett beállításokkal.",
     intro: "A gépi masszázságy fekvő helyzetben nyújt gépi masszázst. Az alkalom elején kiválasztjuk a rendelkezésre álló, Önnek megfelelő beállításokat.",
     sections: [

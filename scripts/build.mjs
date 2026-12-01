@@ -172,7 +172,7 @@ const homeBody = `
     <ul class="wrap">
       <li><span class="tick" aria-hidden="true"></span>Állapotfelmérés minden alkalommal</li>
       <li><span class="tick" aria-hidden="true"></span>Személyre szabott masszázs</li>
-      <li><span class="tick" aria-hidden="true"></span>Svéd- és sportmasszőri képesítés</li>
+      <li><span class="tick" aria-hidden="true"></span>Gyógymasszőr, Svéd- és sportmasszőri képesítés</li>
     </ul>
   </div>
 
